@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kits Práticos CBS & IBS 2027 — Sabino Hub</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+    }
+    .container { max-width: 980px; margin: 0 auto; width: 100%; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--primary); }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    .nav a:hover { color: var(--text); }
+    main { padding: 3rem 1.25rem 4rem; }
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 3rem; }
+    .hero .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-green { background: var(--green); color: #0f172a; }
+    .section-title { text-align: center; margin-bottom: 1.75rem; }
+    .section-title h2 { font-size: 1.65rem; margin-bottom: 0.4rem; }
+    .section-title p { color: var(--muted); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .audience { font-size: 0.82rem; color: var(--primary); font-weight: 700; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .price { font-size: 2rem; font-weight: 800; margin: 1rem 0; }
+    .price small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    ul { list-style: none; margin-bottom: 1.5rem; }
+    li { margin-bottom: 0.55rem; color: var(--text); font-size: 0.95rem; }
+    li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+    .combo {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.12));
+      border: 1px solid var(--green);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .combo h3 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+    .combo p { color: var(--muted); margin-bottom: 1rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">Sabino<span>Hub</span></a>
+      <div>
+        <a href="index.html">← Hub</a>
+        &nbsp;·&nbsp;
+        <a href="calculadora_cbs_ibs.html">Abrir Calculadora Grátis</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="tag">Reforma Tributária 2027</span>
+      <h1>Negocie e precifique com CBS &amp; IBS sem perder margem</h1>
+      <p>Use a calculadora gratuita para simular agora — e leve o kit prático em planilha e checklist para aplicar no dia a dia de Compras ou do seu negócio.</p>
+      <a class="btn btn-primary" href="calculadora_cbs_ibs.html">Testar Calculadora Gratuita</a>
+    </section>
+
+    <div class="section-title">
+      <h2>Qual é o seu objetivo em 2027?</h2>
+      <p>Escolha o kit feito exatamente para a sua rotina (pagamento único, acesso imediato).</p>
+    </div>
+
+    <section class="grid-2">
+      <article class="card">
+        <div>
+          <div class="audience">Público A · Compradores &amp; B2B</div>
+          <h3>Kit Comprador 2027</h3>
+          <p style="color:var(--muted); font-size:0.95rem;">Compre melhor e prove economia real na mesa de negociação comparando TCO.</p>
+          <div class="price">R$ 29,90 <small>pagamento único</small></div>
+          <ul>
+            <li>Planilha Excel/Sheets desbloqueada de Cotação TCO multi-fornecedores</li>
+            <li>Checklist de Negociação (como rebater repasse de 100% da CBS)</li>
+            <li>Guia prático de comparação Regime Regular vs. Simples Nacional</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="SEU-LINK-CHECKOUT-COMPRADOR">Quero o Kit Comprador</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="audience">Público B · Pequenos Negócios &amp; Serviços</div>
+          <h3>Guia Precificação 2027</h3>
+          <p style="color:var(--muted); font-size:0.95rem;">Repasse ou absorva a CBS/IBS com segurança sem perder sua margem de lucro.</p>
+          <div class="price">R$ 27,00 <small>pagamento único</small></div>
+          <ul>
+            <li>Planilha de Formação de Preço e Margem Líquida</li>
+            <li>Guia rápido em PDF (15 páginas) traduzindo alíquotas e reduções</li>
+            <li>Acesso às atualizações da Calculadora CBS &amp; IBS</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="SEU-LINK-CHECKOUT-PRECIFICACAO">Quero o Guia Precificação</a>
+      </article>
+    </section>
+
+    <section class="combo">
+      <h3>Combo Completo 2027: Comprar &amp; Precificar</h3>
+      <p>Leve o <strong>Kit Comprador 2027</strong> + o <strong>Guia Precificação 2027</strong> juntos com desconto.</p>
+      <div class="price" style="margin:0.5rem 0 1rem;">R$ 47,00 <small>pagamento único</small></div>
+      <a class="btn btn-green" href="SEU-LINK-CHECKOUT-COMBO">Quero o Combo Completo</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Sabino Hub</strong> · Desenvolvido por Thiago Sabino Borges · <a href="index.html">Ver todos os projetos</a>
+    </div>
+  </footer>
+</body>
+</html>
