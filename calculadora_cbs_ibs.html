@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora CBS & IBS — Sabino Hub</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+    }
+    .container { max-width: 980px; margin: 0 auto; width: 100%; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--text); }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; gap: 1rem; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    main { padding: 2rem 1.25rem 3.5rem; }
+    .title-area { margin-bottom: 1.5rem; }
+    .title-area h1 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 0.35rem; }
+    .title-area p { color: var(--muted); font-size: 0.95rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #0f172a;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    .quick-vals { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .toggle-row input { width: auto; margin: 0; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .kpi .k-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi .k-val { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .row-kv {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .row-kv:last-child { border-bottom: none; }
+    .bar {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      margin: 1rem 0;
+    }
+    .bar-net { background: var(--green); }
+    .bar-cbs { background: var(--primary); }
+    .bar-ibs { background: var(--yellow); }
+    .verdict {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .verdict-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .inline-rates {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface);
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 0.75rem;
+    }
+    .inline-rates input { margin-bottom: 0; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 0.7rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .winner { color: var(--green); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">Sabino<span>Hub</span></a>
+      <div class="nav-links">
+        <a href="index.html">← Início do Hub</a>
+        <a href="landing_page_cbs_ibs.html">Kits Práticos 2027</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="title-area">
+      <h1>Calculadora CBS &amp; IBS (Visão Compras / TCO)</h1>
+      <p>Simulador da Reforma Tributária (2026–2033) com cálculo em centavos inteiros e comparador de fornecedores.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="sim">1. Simulador (2026–2033)</button>
+      <button class="tab-btn" data-tab="tco">2. Comparador TCO (A vs. B)</button>
+    </div>
+
+    <!-- ABA 1: SIMULADOR -->
+    <section id="tab-sim" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Parâmetros da Operação</h2>
+          <label for="sim-valor">Valor base da operação (R$)</label>
+          <input type="number" id="sim-valor" value="10000" min="0" step="0.01" />
+          <div class="quick-vals">
+            <button class="chip" onclick="setSimVal(1000)">R$ 1.000</button>
+            <button class="chip" onclick="setSimVal(5000)">R$ 5.000</button>
+            <button class="chip" onclick="setSimVal(10000)">R$ 10.000</button>
+            <button class="chip" onclick="setSimVal(50000)">R$ 50.000</button>
+          </div>
+
+          <label for="sim-ano">Ano da transição: <strong id="lbl-ano">2027</strong></label>
+          <input type="range" id="sim-ano" min="2026" max="2033" value="2027" />
+
+          <label for="sim-reducao">Regime / Redução de Alíquota</label>
+          <select id="sim-reducao">
+            <option value="1">Alíquota Padrão (100%)</option>
+            <option value="0.7">Redução de 30% (Profissões regulamentadas)</option>
+            <option value="0.4">Redução de 60% (Saúde, educação, etc.)</option>
+            <option value="0">Alíquota Zero (Cesta básica / exceções)</option>
+          </select>
+
+          <div class="grid-2" style="gap: 0.75rem;">
+            <div>
+              <label for="sim-cbs-ref">CBS Ref. cheia (%)</label>
+              <input type="number" id="sim-cbs-ref" value="8.8" step="0.1" min="0" />
+            </div>
+            <div>
+              <label for="sim-ibs-ref">IBS Ref. cheia (%)</label>
+              <input type="number" id="sim-ibs-ref" value="17.7" step="0.1" min="0" />
+            </div>
+          </div>
+
+          <div class="toggle-row" id="wrap-comp-2026" style="display:none;">
+            <input type="checkbox" id="sim-comp-2026" checked />
+            <label for="sim-comp-2026" style="margin:0; color:var(--text);">Aplicar compensação de 2026 (0,9% CBS + 0,1% IBS)</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Resultado Estimado</h2>
+          <div class="kpi">
+            <div class="k-label">Preço Final "Por Fora" (Base + CBS + IBS)</div>
+            <div class="k-val" id="res-total">R$ 0,00</div>
+          </div>
+          <div class="row-kv"><span>Valor base (líquido)</span><strong id="res-base">R$ 0,00</strong></div>
+          <div class="row-kv"><span>CBS no ano (<span id="res-cbs-pct">0%</span>)</span><strong id="res-cbs">R$ 0,00</strong></div>
+          <div class="row-kv"><span>IBS no ano (<span id="res-ibs-pct">0%</span>)</span><strong id="res-ibs">R$ 0,00</strong></div>
+          <div class="row-kv"><span>Total de Tributos (CBS + IBS)</span><strong id="res-trib">R$ 0,00</strong></div>
+          <div class="bar">
+            <div class="bar-net" id="bar-net" style="width:75%"></div>
+            <div class="bar-cbs" id="bar-cbs" style="width:10%"></div>
+            <div class="bar-ibs" id="bar-ibs" style="width:15%"></div>
+          </div>
+          <button class="btn" onclick="copySim()">Copiar resumo</button>
+          <span id="copy-sim-msg" style="font-size:0.8rem; color:var(--green); margin-left:0.5rem;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: COMPARADOR TCO -->
+    <section id="tab-tco" class="tab-panel">
+      <div class="verdict">
+        <div class="verdict-top">
+          <div>
+            <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Veredito do Comparador TCO</div>
+            <div id="tco-veredito" style="font-size:1.35rem; font-weight:800; color:var(--green);">—</div>
+          </div>
+          <button class="btn btn-ghost" onclick="copyTCO()">Copiar resumo da cotação</button>
+        </div>
+        <div class="inline-rates">
+          <div>
+            <label for="tco-cbs-ref">CBS Ref. (%) — editável</label>
+            <input type="number" id="tco-cbs-ref" value="8.8" step="0.1" min="0" />
+          </div>
+          <div>
+            <label for="tco-ibs-ref">IBS Ref. (%) — editável</label>
+            <input type="number" id="tco-ibs-ref" value="17.7" step="0.1" min="0" />
+          </div>
+          <div>
+            <label>Soma de Referência</label>
+            <div id="tco-soma-ref" style="padding:0.65rem 0; font-weight:800; color:var(--primary);">26,5%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Fornecedor A</h2>
+          <label for="a-nome">Nome / Descrição</label>
+          <input type="text" id="a-nome" value="Fornecedor A (Simples)" />
+          <label for="a-preco">Preço cotado (R$)</label>
+          <input type="number" id="a-preco" value="9500" step="0.01" min="0" />
+          <label for="a-frete">Frete / Custos extras (R$)</label>
+          <input type="number" id="a-frete" value="0" step="0.01" min="0" />
+          <label for="a-regime">Regime Tributário (Crédito B2B)</label>
+          <select id="a-regime">
+            <option value="regular">Regime Regular (Crédito integral)</option>
+            <option value="hibrido">Simples Híbrido (Crédito integral)</option>
+            <option value="das" selected>Simples DAS (% editável)</option>
+            <option value="zero">Sem Crédito (0%)</option>
+          </select>
+          <div id="a-das-wrap">
+            <label for="a-das-pct">Crédito estimado no DAS (%)</label>
+            <input type="number" id="a-das-pct" value="3.5" step="0.1" min="0" />
+          </div>
+          <div class="row-kv"><span>Crédito estimado</span><strong id="a-cred">R$ 0,00</strong></div>
+          <div class="row-kv"><span>Custo Efetivo (TCO)</span><strong id="a-tco" style="color:var(--primary);">R$ 0,00</strong></div>
+        </div>
+
+        <div class="card">
+          <h2>Fornecedor B</h2>
+          <label for="b-nome">Nome / Descrição</label>
+          <input type="text" id="b-nome" value="Fornecedor B (Regular)" />
+          <label for="b-preco">Preço cotado (R$)</label>
+          <input type="number" id="b-preco" value="10800" step="0.01" min="0" />
+          <label for="b-frete">Frete / Custos extras (R$)</label>
+          <input type="number" id="b-frete" value="0" step="0.01" min="0" />
+          <label for="b-regime">Regime Tributário (Crédito B2B)</label>
+          <select id="b-regime">
+            <option value="regular" selected>Regime Regular (Crédito integral)</option>
+            <option value="hibrido">Simples Híbrido (Crédito integral)</option>
+            <option value="das">Simples DAS (% editável)</option>
+            <option value="zero">Sem Crédito (0%)</option>
+          </select>
+          <div id="b-das-wrap" style="display:none;">
+            <label for="b-das-pct">Crédito estimado no DAS (%)</label>
+            <input type="number" id="b-das-pct" value="3.5" step="0.1" min="0" />
+          </div>
+          <div class="row-kv"><span>Crédito estimado</span><strong id="b-cred">R$ 0,00</strong></div>
+          <div class="row-kv"><span>Custo Efetivo (TCO)</span><strong id="b-tco" style="color:var(--primary);">R$ 0,00</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="note">
+      <strong>Aviso legal:</strong> Simulação estimativa para fins de apoio à decisão e estudo (8,8% / 17,7% são alíquotas de referência editáveis). Os valores finais dependem das alíquotas definitivas, NCM/NBS e legislação vigente em cada estado e município.
+    </p>
+  </main>
+
+  <script>
+    const fmt = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const toCents = (val) => Math.round((parseFloat(val) || 0) * 100);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function setSimVal(v) {
+      document.getElementById('sim-valor').value = v;
+      calcSim();
+    }
+
+    function getTransitionFactor(ano) {
+      if (ano === 2026) return { cbs: 0.9, ibs: 0.1, isTest: true };
+      if (ano === 2027 || ano === 2028) return { cbsFactor: 1, ibsFactor: 0.0056 };
+      if (ano === 2029) return { cbsFactor: 1, ibsFactor: 0.1 };
+      if (ano === 2030) return { cbsFactor: 1, ibsFactor: 0.2 };
+      if (ano === 2031) return { cbsFactor: 1, ibsFactor: 0.3 };
+      if (ano === 2032) return { cbsFactor: 1, ibsFactor: 0.4 };
+      return { cbsFactor: 1, ibsFactor: 1 };
+    }
+
+    function calcSim() {
+      const baseCents = toCents(document.getElementById('sim-valor').value);
+      const ano = parseInt(document.getElementById('sim-ano').value, 10);
+      const red = parseFloat(document.getElementById('sim-reducao').value);
+      const cbsRef = parseFloat(document.getElementById('sim-cbs-ref').value) || 0;
+      const ibsRef = parseFloat(document.getElementById('sim-ibs-ref').value) || 0;
+      document.getElementById('lbl-ano').textContent = ano;
+      document.getElementById('wrap-comp-2026').style.display = ano === 2026 ? 'flex' : 'none';
+
+      let cbsPct = 0, ibsPct = 0;
+      const tf = getTransitionFactor(ano);
+      if (tf.isTest) {
+        const comp = document.getElementById('sim-comp-2026').checked;
+        cbsPct = comp ? 0 : tf.cbs * red;
+        ibsPct = comp ? 0 : tf.ibs * red;
+      } else {
+        cbsPct = cbsRef * tf.cbsFactor * red;
+        ibsPct = ibsRef * tf.ibsFactor * red;
+      }
+
+      const totalTribCents = Math.round(baseCents * ((cbsPct + ibsPct) / 100));
+      const cbsCents = Math.round(baseCents * (cbsPct / 100));
+      const ibsCents = totalTribCents - cbsCents;
+      const totalCents = baseCents + totalTribCents;
+
+      document.getElementById('res-base').textContent = fmt(baseCents);
+      document.getElementById('res-cbs-pct').textContent = cbsPct.toFixed(2).replace('.', ',') + '%';
+      document.getElementById('res-ibs-pct').textContent = ibsPct.toFixed(2).replace('.', ',') + '%';
+      document.getElementById('res-cbs').textContent = fmt(cbsCents);
+      document.getElementById('res-ibs').textContent = fmt(ibsCents);
+      document.getElementById('res-trib').textContent = fmt(totalTribCents);
+      document.getElementById('res-total').textContent = fmt(totalCents);
+
+      if (totalCents > 0) {
+        document.getElementById('bar-net').style.width = ((baseCents / totalCents) * 100) + '%';
+        document.getElementById('bar-cbs').style.width = ((cbsCents / totalCents) * 100) + '%';
+        document.getElementById('bar-ibs').style.width = ((ibsCents / totalCents) * 100) + '%';
+      }
+    }
+
+    function calcTCO() {
+      const cbsRef = parseFloat(document.getElementById('tco-cbs-ref').value) || 0;
+      const ibsRef = parseFloat(document.getElementById('tco-ibs-ref').value) || 0;
+      const fullPct = cbsRef + ibsRef;
+      document.getElementById('tco-soma-ref').textContent = fullPct.toFixed(1).replace('.', ',') + '%';
+
+      function calcOne(prefix) {
+        const preco = toCents(document.getElementById(prefix + '-preco').value);
+        const frete = toCents(document.getElementById(prefix + '-frete').value);
+        const regime = document.getElementById(prefix + '-regime').value;
+        document.getElementById(prefix + '-das-wrap').style.display = regime === 'das' ? 'block' : 'none';
+        let pct = 0;
+        if (regime === 'regular' || regime === 'hibrido') pct = fullPct;
+        else if (regime === 'das') pct = parseFloat(document.getElementById(prefix + '-das-pct').value) || 0;
+        const cred = Math.round(preco * (pct / 100));
+        const tco = preco + frete - cred;
+        document.getElementById(prefix + '-cred').textContent = fmt(cred);
+        document.getElementById(prefix + '-tco').textContent = fmt(tco);
+        return { nome: document.getElementById(prefix + '-nome').value, tco };
+      }
+
+      const a = calcOne('a');
+      const b = calcOne('b');
+      const diff = Math.abs(a.tco - b.tco);
+      const ver = document.getElementById('tco-veredito');
+      if (a.tco < b.tco) ver.textContent = `${a.nome} é mais vantajoso (${fmt(diff)} de economia no TCO)`;
+      else if (b.tco < a.tco) ver.textContent = `${b.nome} é mais vantajoso (${fmt(diff)} de economia no TCO)`;
+      else ver.textContent = 'Empate técnico no Custo Efetivo (TCO)';
+    }
+
+    function syncRates(source) {
+      if (source === 'sim') {
+        document.getElementById('tco-cbs-ref').value = document.getElementById('sim-cbs-ref').value;
+        document.getElementById('tco-ibs-ref').value = document.getElementById('sim-ibs-ref').value;
+      } else {
+        document.getElementById('sim-cbs-ref').value = document.getElementById('tco-cbs-ref').value;
+        document.getElementById('sim-ibs-ref').value = document.getElementById('tco-ibs-ref').value;
+      }
+      calcSim();
+      calcTCO();
+    }
+
+    function copySim() {
+      const txt = `Simulação CBS & IBS (${document.getElementById('lbl-ano').textContent})\nBase: ${document.getElementById('res-base').textContent}\nCBS: ${document.getElementById('res-cbs').textContent}\nIBS: ${document.getElementById('res-ibs').textContent}\nTotal Final: ${document.getElementById('res-total').textContent}\n(Via Sabino Hub)`;
+      navigator.clipboard.writeText(txt);
+      document.getElementById('copy-sim-msg').textContent = 'Copiado!';
+      setTimeout(() => document.getElementById('copy-sim-msg').textContent = '', 2000);
+    }
+
+    function copyTCO() {
+      const txt = `Comparativo TCO (CBS/IBS)\n${document.getElementById('a-nome').value}: ${document.getElementById('a-tco').textContent}\n${document.getElementById('b-nome').value}: ${document.getElementById('b-tco').textContent}\nVeredito: ${document.getElementById('tco-veredito').textContent}\n(Via Sabino Hub)`;
+      navigator.clipboard.writeText(txt);
+      alert('Resumo da cotação copiado!');
+    }
+
+    ['sim-valor','sim-ano','sim-reducao','sim-comp-2026'].forEach(id =>
+      document.getElementById(id).addEventListener('input', calcSim));
+    ['sim-cbs-ref','sim-ibs-ref'].forEach(id =>
+      document.getElementById(id).addEventListener('input', () => syncRates('sim')));
+    ['tco-cbs-ref','tco-ibs-ref'].forEach(id =>
+      document.getElementById(id).addEventListener('input', () => syncRates('tco')));
+    ['a-nome','a-preco','a-frete','a-regime','a-das-pct','b-nome','b-preco','b-frete','b-regime','b-das-pct'].forEach(id =>
+      document.getElementById(id).addEventListener('input', calcTCO));
+
+    calcSim();
+    calcTCO();
+  </script>
+</body>
+</html>
