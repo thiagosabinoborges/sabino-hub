@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabino Hub — Ferramentas Práticas de Compras, Gestão e Finanças</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #22c55e;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--primary); }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .nav a:hover { color: var(--text); }
+    main {
+      flex: 1;
+      padding: 3.5rem 1.5rem;
+    }
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .badge-live {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+    }
+    .badge-soon {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-disabled {
+      background: var(--border);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Sabino<span>Hub</span></div>
+      <nav>
+        <a href="https://github.com/thiagosabinoborges" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Ferramentas práticas para Compras, Impostos e Finanças</h1>
+        <p>Soluções diretas ao ponto, com fricção zero, para apoiar decisões de negociação, transição tributária (CBS/IBS) e controle financeiro pessoal.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div>
+            <span class="badge badge-live">Disponível</span>
+            <h2>Calculadora CBS &amp; IBS (TCO)</h2>
+            <p>Simulador da Reforma Tributária (2026–2033) com cálculo em centavos inteiros, compensação de 2026 e Comparador TCO (Fornecedor A vs. B).</p>
+          </div>
+          <a class="btn btn-primary" href="calculadora_cbs_ibs.html">Abrir Calculadora</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-live">Oferta &amp; Kits</span>
+            <h2>Kits Práticos 2027</h2>
+            <p>Conheça o <strong>Kit Comprador 2027</strong> e o <strong>Guia Precificação 2027</strong> com planilhas e checklists para negociar e precificar sem perder margem.</p>
+          </div>
+          <a class="btn btn-primary" href="landing_page_cbs_ibs.html">Ver Kits 2027</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="badge badge-soon">Em desenvolvimento</span>
+            <h2>Meu Planejamento Financeiro</h2>
+            <p>App PWA de fricção zero: lançamento em 2 toques, gestão real de cartões, tetos por categoria e indicador de Fôlego de Caixa (Runway).</p>
+          </div>
+          <span class="btn btn-disabled">Em breve</span>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Desenvolvido por <strong>Thiago Sabino Borges</strong> · <a href="https://github.com/thiagosabinoborges/sabino-hub" target="_blank" rel="noopener">Ver código no GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
